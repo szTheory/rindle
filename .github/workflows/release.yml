@@ -71,7 +71,7 @@ jobs:
       - name: Run Release Please
         id: release_primary
         continue-on-error: true
-        uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5.0.2
         with:
           token: ${{ steps.release_credential.outputs.token }}
           config-file: release-please-config.json
@@ -81,7 +81,7 @@ jobs:
       - name: Retry Release Please once after a transient failure
         id: release_retry
         if: ${{ steps.release_primary.outcome == 'failure' }}
-        uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5.0.2
         with:
           token: ${{ steps.release_credential.outputs.token }}
           config-file: release-please-config.json
